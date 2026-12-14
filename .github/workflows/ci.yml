@@ -37,3 +37,18 @@ jobs:
             -destination 'generic/platform=iOS Simulator' -configuration Debug \
             CODE_SIGNING_ALLOWED=NO build | tail -n 40
           exit ${PIPESTATUS[0]}
+
+  mac-download:
+    name: Downloadable Mac app (ad-hoc signed)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Build and package Coda.app
+        run: ./Scripts/package_download.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Coda-mac
+          path: build/Coda-mac.zip
+          if-no-files-found: error
