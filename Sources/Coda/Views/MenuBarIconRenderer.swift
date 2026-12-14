@@ -1,0 +1,148 @@
+import AppKit
+
+public enum MenuBarIconRenderer {
+    /// Renders a 17×17 pt Retina menu bar ring gauge:
+    /// - `.dual`: outer ring = 5-hour session, inner ring = weekly limit (both show what's left)
+    /// - `.singleLowest`: one bold ring = whichever window has less left
+    @MainActor
+    public static func makeDualRingImage(
+        snapshot: UsageSnapshot?,
+        style: MenuBarRingStyle = .dual,
+        isInitialLoading: Bool = false
+    ) -> NSImage {
+        let size = NSSize(width: 17, height: 17)
+        let now = Date()
+        let image = NSImage(size: size, flipped: false) { rect in
+            let center = NSPoint(x: rect.midX, y: rect.midY)
+            // Template images use alpha only; macOS tints them dark on light menu bars and white on dark menu bars.
+            let trackColor = NSColor.black.withAlphaComponent(0.28)
+            let activeColor = NSColor.black
+
+            switch style {
+            case .singleLowest:
+                let radius: CGFloat = 6.55
+                let strokeWidth: CGFloat = 2.65
+                drawTrackCircle(center: center, radius: radius, lineWidth: strokeWidth, color: trackColor)
+
+                if let bottleneck = snapshot?.bottleneck(now: now) {
+                    drawProgressArc(
+                        center: center,
+                        radius: radius,
+                        lineWidth: strokeWidth,
+                        fraction: bottleneck.remainingFraction(now: now),
+                        color: activeColor
+                    )
+                } else if isInitialLoading {
+                    drawProgressArc(
+                        center: center,
+                        radius: radius,
+                        lineWidth: strokeWidth,
+                        fraction: 0.28,
+                        color: NSColor.black.withAlphaComponent(0.70)
+                    )
+                }
+
+            case .dual:
+                let outerRadius: CGFloat = 7.0
+                let innerRadius: CGFloat = 3.85
+                let strokeWidth: CGFloat = 2.15
+
+                drawTrackCircle(center: center, radius: outerRadius, lineWidth: strokeWidth, color: trackColor)
+                drawTrackCircle(center: center, radius: innerRadius, lineWidth: strokeWidth, color: trackColor)
+
+                if let snapshot {
+                    if let fiveHour = snapshot.fiveHour {
+                        drawProgressArc(
+                            center: center,
+                            radius: outerRadius,
+                            lineWidth: strokeWidth,
+                            fraction: fiveHour.remainingFraction(now: now),
+                            color: activeColor
+                        )
+                    }
+
+                    if let weekly = snapshot.weekly {
+                        drawProgressArc(
+                            center: center,
+                            radius: innerRadius,
+                            lineWidth: strokeWidth,
+                            fraction: weekly.remainingFraction(now: now),
+                            color: activeColor
+                        )
+                    }
+                } else if isInitialLoading {
+                    drawProgressArc(
+                        center: center,
+                        radius: outerRadius,
+                        lineWidth: strokeWidth,
+                        fraction: 0.28,
+                        color: NSColor.black.withAlphaComponent(0.70)
+                    )
+                }
+            }
+
+            return true
+        }
+
+        image.isTemplate = true
+        return image
+    }
+
+    private static func drawTrackCircle(
+        center: NSPoint,
+        radius: CGFloat,
+        lineWidth: CGFloat,
+        color: NSColor
+    ) {
+        let path = NSBezierPath()
+        path.appendArc(withCenter: center, radius: radius, startAngle: 0, endAngle: 360)
+        path.lineWidth = lineWidth
+        color.setStroke()
+        path.stroke()
+    }
+
+    private static func drawProgressArc(
+        center: NSPoint,
+        radius: CGFloat,
+        lineWidth: CGFloat,
+        fraction: Double,
+        color: NSColor
+    ) {
+        guard fraction > 0.001 else { return }
+
+        let path = NSBezierPath()
+        path.lineWidth = lineWidth
+        path.lineCapStyle = .round
+
+        if fraction >= 0.995 {
+            path.appendArc(withCenter: center, radius: radius, startAngle: 0, endAngle: 360)
+        } else {
+            let visibleFraction = max(fraction, 0.045)
+            let startAngle: CGFloat = 90.0
+            let endAngle: CGFloat = 90.0 - CGFloat(visibleFraction * 360.0)
+            path.appendArc(
+                withCenter: center,
+                radius: radius,
+                startAngle: startAngle,
+                endAngle: endAngle,
+                clockwise: true
+            )
+        }
+
+        color.setStroke()
+        path.stroke()
+    }
+
+    public static func nsColor(for tier: UsageHealthTier) -> NSColor {
+        switch tier {
+        case .healthy:
+            return NSColor(calibratedRed: 0.19, green: 0.82, blue: 0.45, alpha: 1.0)
+        case .warning:
+            return NSColor(calibratedRed: 0.98, green: 0.64, blue: 0.14, alpha: 1.0)
+        case .critical:
+            return NSColor(calibratedRed: 0.96, green: 0.30, blue: 0.30, alpha: 1.0)
+        case .unavailable:
+            return NSColor.gray.withAlphaComponent(0.45)
+        }
+    }
+}

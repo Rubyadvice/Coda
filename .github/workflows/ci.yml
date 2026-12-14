@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  core-tests:
+    name: Core tests (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.0-noble
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
+
+  apple-build:
+    name: Build Mac + iPhone apps and widgets
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        run: xcodegen generate
+      - name: Core tests (macOS)
+        run: swift test
+      - name: Build Mac app + widget
+        run: |
+          xcodebuild -project Coda.xcodeproj -scheme CodaMac \
+            -destination 'generic/platform=macOS' -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO build | tail -n 40
+          exit ${PIPESTATUS[0]}
+      - name: Build iPhone app + widget
+        run: |
+          xcodebuild -project Coda.xcodeproj -scheme CodaIOS \
+            -destination 'generic/platform=iOS Simulator' -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO build | tail -n 40
+          exit ${PIPESTATUS[0]}
