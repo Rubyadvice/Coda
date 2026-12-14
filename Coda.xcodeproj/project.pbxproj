@@ -11,16 +11,19 @@
 		0823C76BDB3EA84EACE7388E /* UsageSyncStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CC1C9742392B0D8C996795E /* UsageSyncStore.swift */; };
 		09E4EC63D4D2693517E34A63 /* UsageSyncStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CC1C9742392B0D8C996795E /* UsageSyncStore.swift */; };
 		0DE514C9D5F99A3F4B07D910 /* UsageModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19AD6D2F22496110FC3EE571 /* UsageModels.swift */; };
+		10EEBBC1D83FDCE24A41A08A /* CodaGlyph.swift in Sources */ = {isa = PBXBuildFile; fileRef = D74CDB0B101D2ECE6410288E /* CodaGlyph.swift */; };
 		1608F4C061086D7EBD0AFED8 /* UsageDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA27798A7A3FFB597082DDE4 /* UsageDashboardView.swift */; };
 		1BEF371A3DEC73790E7C2DE7 /* UsageDateParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8237848E88EC106A5E7B366 /* UsageDateParser.swift */; };
 		1C09F0763AE5797CA122E30A /* coda-statusline.sh in Resources */ = {isa = PBXBuildFile; fileRef = 2BDAF8472D07C682162F945E /* coda-statusline.sh */; };
 		206D8DEC77A82FED4C56861C /* UsageDateParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8237848E88EC106A5E7B366 /* UsageDateParser.swift */; };
+		2BB1A35970342653E89631F2 /* CodaMarkViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2DAFCCD25B7E5F799D0B9E2 /* CodaMarkViews.swift */; };
 		2C99684A34B9E69FB9325616 /* CodaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE20875E4CC93978EF8A33B /* CodaApp.swift */; };
 		2ECDC9EB9F2974ED5F84ADF5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1CB50326395145068445FAC1 /* Assets.xcassets */; };
 		3A1BF9CAD2D1EBD3F42E25DC /* CodaTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB691A49A3C9107E1BFDE6DD /* CodaTheme.swift */; };
 		3A493DCFCE3E0EECD514B8B5 /* UsageDateParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8237848E88EC106A5E7B366 /* UsageDateParser.swift */; };
 		4FDBFEDB9C7F92BB7002E3C4 /* CodaTimelineProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF6206C5F530926C1432AAAA /* CodaTimelineProvider.swift */; };
 		509A19BEEDFB7635B48323B6 /* CodaIOSWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AEBF52998ED30A53D90614C2 /* CodaIOSWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		54386EBCC5BAA85905FE72BD /* CodaGlyph.swift in Sources */ = {isa = PBXBuildFile; fileRef = D74CDB0B101D2ECE6410288E /* CodaGlyph.swift */; };
 		61898C80BB1DF8D6B5DA2CBD /* CodaIOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79EE299733F1C85264130A7D /* CodaIOSApp.swift */; };
 		666FF805DBA3961841CF17C0 /* MenuBarIconRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A61F28EDAEB3EF1D1E0EE98B /* MenuBarIconRenderer.swift */; };
 		6D28260BB846B0328BF3EDAD /* UsageMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDD129212F199FB126252957 /* UsageMonitor.swift */; };
@@ -30,19 +33,23 @@
 		81E12B7ECEA34C9BC2A851DD /* LaunchAtLoginManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0D7029542205190ECD33BF3 /* LaunchAtLoginManager.swift */; };
 		820B3A7679A07A1C6F2D4D67 /* CodaWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22E738DE28492E0027BFDC0D /* CodaWidgetBundle.swift */; };
 		84FF6386FB2519F471B89028 /* CodaWidgetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E82276AEFD03643BFB2134A3 /* CodaWidgetViews.swift */; };
+		8A456236B6890169FE82FAA8 /* CodaMarkViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2DAFCCD25B7E5F799D0B9E2 /* CodaMarkViews.swift */; };
+		99074FC33EE877EC25D94A52 /* CodaMarkViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2DAFCCD25B7E5F799D0B9E2 /* CodaMarkViews.swift */; };
 		9E655BF7B59DE1B76AE61BA3 /* ClaudeUsageParsing.swift in Sources */ = {isa = PBXBuildFile; fileRef = D628050FC4B11F8A3D6AAA68 /* ClaudeUsageParsing.swift */; };
 		A075C13FE5165FF548CB474A /* ClaudeUsageParsing.swift in Sources */ = {isa = PBXBuildFile; fileRef = D628050FC4B11F8A3D6AAA68 /* ClaudeUsageParsing.swift */; };
 		A1EAFFB80A19E01F6141A653 /* CodaTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB691A49A3C9107E1BFDE6DD /* CodaTheme.swift */; };
-		A2C9FBB6FDC7CA8034DEBDC1 /* CodaGlyph.swift in Sources */ = {isa = PBXBuildFile; fileRef = B69E6275C6A6DEC0C25E2A3B /* CodaGlyph.swift */; };
 		A5810E5C3F5E5910D8568220 /* UsageSyncStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CC1C9742392B0D8C996795E /* UsageSyncStore.swift */; };
 		AAD3FBC6253C155239FFD74F /* CodaTimelineProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF6206C5F530926C1432AAAA /* CodaTimelineProvider.swift */; };
 		AC1F75C37C7D90737D94F31D /* UsagePopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 840C2550CA17E95DC1BF0B9D /* UsagePopoverView.swift */; };
+		B6DAEF8A3B2325B601B94F39 /* CodaGlyph.swift in Sources */ = {isa = PBXBuildFile; fileRef = D74CDB0B101D2ECE6410288E /* CodaGlyph.swift */; };
 		C0E5D115946B0014DD9790E1 /* ClaudeUsageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5CBBFA4964EEC095A1F98B9 /* ClaudeUsageService.swift */; };
 		C336C623F18BC47CC9D611B3 /* UsageModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19AD6D2F22496110FC3EE571 /* UsageModels.swift */; };
 		C99BB973439426D4087DC8B5 /* UsageModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19AD6D2F22496110FC3EE571 /* UsageModels.swift */; };
 		D126D4D80B9D468D8B0A73F4 /* CodaMacWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = ACF4C2D83BFBC73119B95B63 /* CodaMacWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D8350B2F44698B72ADF3560F /* CodaMarkViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2DAFCCD25B7E5F799D0B9E2 /* CodaMarkViews.swift */; };
 		DE09B95941899AF377D63256 /* UsageSyncStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CC1C9742392B0D8C996795E /* UsageSyncStore.swift */; };
 		E1AF0ACBD0D396ED4BAD68B0 /* UsageDateParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8237848E88EC106A5E7B366 /* UsageDateParser.swift */; };
+		E7361382847A94B78857A633 /* CodaGlyph.swift in Sources */ = {isa = PBXBuildFile; fileRef = D74CDB0B101D2ECE6410288E /* CodaGlyph.swift */; };
 		EC81F3FB5B5D906EB2F55BB5 /* UsageModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19AD6D2F22496110FC3EE571 /* UsageModels.swift */; };
 		EF5E0A733CC46B94E681FEDD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1CB50326395145068445FAC1 /* Assets.xcassets */; };
 		F2DB17BEA5ADFBB3ADF6CAC3 /* CodaTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB691A49A3C9107E1BFDE6DD /* CodaTheme.swift */; };
@@ -100,17 +107,18 @@
 		79EE299733F1C85264130A7D /* CodaIOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodaIOSApp.swift; sourceTree = "<group>"; };
 		840C2550CA17E95DC1BF0B9D /* UsagePopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsagePopoverView.swift; sourceTree = "<group>"; };
 		94638DF767C7C710AE4A9FE7 /* Coda.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Coda.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A2DAFCCD25B7E5F799D0B9E2 /* CodaMarkViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodaMarkViews.swift; sourceTree = "<group>"; };
 		A61F28EDAEB3EF1D1E0EE98B /* MenuBarIconRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarIconRenderer.swift; sourceTree = "<group>"; };
 		AB691A49A3C9107E1BFDE6DD /* CodaTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodaTheme.swift; sourceTree = "<group>"; };
 		ACF4C2D83BFBC73119B95B63 /* CodaMacWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CodaMacWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		AEBF52998ED30A53D90614C2 /* CodaIOSWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = CodaIOSWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		B5CBBFA4964EEC095A1F98B9 /* ClaudeUsageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeUsageService.swift; sourceTree = "<group>"; };
-		B69E6275C6A6DEC0C25E2A3B /* CodaGlyph.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodaGlyph.swift; sourceTree = "<group>"; };
 		B8237848E88EC106A5E7B366 /* UsageDateParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageDateParser.swift; sourceTree = "<group>"; };
 		CA27798A7A3FFB597082DDE4 /* UsageDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageDashboardView.swift; sourceTree = "<group>"; };
 		CDD129212F199FB126252957 /* UsageMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageMonitor.swift; sourceTree = "<group>"; };
 		D0D7029542205190ECD33BF3 /* LaunchAtLoginManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginManager.swift; sourceTree = "<group>"; };
 		D628050FC4B11F8A3D6AAA68 /* ClaudeUsageParsing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeUsageParsing.swift; sourceTree = "<group>"; };
+		D74CDB0B101D2ECE6410288E /* CodaGlyph.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodaGlyph.swift; sourceTree = "<group>"; };
 		DEE20875E4CC93978EF8A33B /* CodaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodaApp.swift; sourceTree = "<group>"; };
 		E82276AEFD03643BFB2134A3 /* CodaWidgetViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodaWidgetViews.swift; sourceTree = "<group>"; };
 		E859648672EB5A39160DD53B /* CodaIOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CodaIOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -132,7 +140,6 @@
 		490CD6CDE3BC85793941A63F /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				B69E6275C6A6DEC0C25E2A3B /* CodaGlyph.swift */,
 				A61F28EDAEB3EF1D1E0EE98B /* MenuBarIconRenderer.swift */,
 				840C2550CA17E95DC1BF0B9D /* UsagePopoverView.swift */,
 			);
@@ -197,6 +204,8 @@
 		D064C445DA87BE735118ADCF /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				D74CDB0B101D2ECE6410288E /* CodaGlyph.swift */,
+				A2DAFCCD25B7E5F799D0B9E2 /* CodaMarkViews.swift */,
 				AB691A49A3C9107E1BFDE6DD /* CodaTheme.swift */,
 				6CC1C9742392B0D8C996795E /* UsageSyncStore.swift */,
 			);
@@ -386,7 +395,8 @@
 				9E655BF7B59DE1B76AE61BA3 /* ClaudeUsageParsing.swift in Sources */,
 				C0E5D115946B0014DD9790E1 /* ClaudeUsageService.swift in Sources */,
 				2C99684A34B9E69FB9325616 /* CodaApp.swift in Sources */,
-				A2C9FBB6FDC7CA8034DEBDC1 /* CodaGlyph.swift in Sources */,
+				E7361382847A94B78857A633 /* CodaGlyph.swift in Sources */,
+				8A456236B6890169FE82FAA8 /* CodaMarkViews.swift in Sources */,
 				796FEB18C2A41A686BD9AA41 /* CodaTheme.swift in Sources */,
 				81E12B7ECEA34C9BC2A851DD /* LaunchAtLoginManager.swift in Sources */,
 				666FF805DBA3961841CF17C0 /* MenuBarIconRenderer.swift in Sources */,
@@ -403,7 +413,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				7AE142E26A0DFA066AE02761 /* ClaudeUsageParsing.swift in Sources */,
+				10EEBBC1D83FDCE24A41A08A /* CodaGlyph.swift in Sources */,
 				61898C80BB1DF8D6B5DA2CBD /* CodaIOSApp.swift in Sources */,
+				2BB1A35970342653E89631F2 /* CodaMarkViews.swift in Sources */,
 				A1EAFFB80A19E01F6141A653 /* CodaTheme.swift in Sources */,
 				1608F4C061086D7EBD0AFED8 /* UsageDashboardView.swift in Sources */,
 				206D8DEC77A82FED4C56861C /* UsageDateParser.swift in Sources */,
@@ -417,6 +429,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				A075C13FE5165FF548CB474A /* ClaudeUsageParsing.swift in Sources */,
+				B6DAEF8A3B2325B601B94F39 /* CodaGlyph.swift in Sources */,
+				D8350B2F44698B72ADF3560F /* CodaMarkViews.swift in Sources */,
 				F2DB17BEA5ADFBB3ADF6CAC3 /* CodaTheme.swift in Sources */,
 				4FDBFEDB9C7F92BB7002E3C4 /* CodaTimelineProvider.swift in Sources */,
 				820B3A7679A07A1C6F2D4D67 /* CodaWidgetBundle.swift in Sources */,
@@ -432,6 +446,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				0765EEC9AF2F444ED9688E2A /* ClaudeUsageParsing.swift in Sources */,
+				54386EBCC5BAA85905FE72BD /* CodaGlyph.swift in Sources */,
+				99074FC33EE877EC25D94A52 /* CodaMarkViews.swift in Sources */,
 				3A1BF9CAD2D1EBD3F42E25DC /* CodaTheme.swift in Sources */,
 				AAD3FBC6253C155239FFD74F /* CodaTimelineProvider.swift in Sources */,
 				6D6420CC08C896137D2042A5 /* CodaWidgetBundle.swift in Sources */,

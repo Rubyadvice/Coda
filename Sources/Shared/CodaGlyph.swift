@@ -28,12 +28,44 @@ public enum CodaGlyph {
         public static let small = Weight(bar: 0.022, hairline: 0.018)
         /// Lighter and wider than the app icon, so it sits evenly with other menu bar icons.
         public static let menuBar = Weight(bar: -0.006, hairline: -0.004, widen: 1.22, side: -0.02)
+        /// For the small mark inside the menu bar ring: weighted so its hairlines hold at ~10 pt.
+        public static let ringInset = Weight(bar: 0.024, hairline: 0.02, widen: 1.15, side: -0.005)
     }
 
     /// Height of the mark (vertical stroke, end to end) in tile units.
     public static let height: CGFloat = 0.774
     /// Width of the mark (horizontal stroke, end to end) in tile units.
     public static let width: CGFloat = 0.684
+
+    /// The "O" (thick sides, hairline top and bottom), in tile units centred on the origin.
+    /// Fill it with the even-odd rule.
+    public static func ovalPath(weight: Weight = .regular) -> CGPath {
+        let ring = CGMutablePath()
+        let outerRX = 0.252 * weight.widen
+        ring.addEllipse(in: CGRect(x: -outerRX, y: -0.300, width: outerRX * 2, height: 0.600))
+        let innerRY = 0.252 - weight.hairline
+        let innerRX = 0.127 * weight.widen - weight.hairline * 0.4 - weight.side
+        ring.addEllipse(in: CGRect(x: -innerRX, y: -innerRY, width: innerRX * 2, height: innerRY * 2))
+        return ring
+    }
+
+    /// The vertical and horizontal strokes, in tile units centred on the origin.
+    public static func crossPath(weight: Weight = .regular) -> CGPath {
+        let path = CGMutablePath()
+        path.addPath(taperedBar(
+            from: CGPoint(x: 0, y: -height / 2 + 0.03),
+            to: CGPoint(x: 0, y: height / 2 - 0.03),
+            endWidth: 0.060 + weight.bar,
+            midWidth: 0.046 + weight.bar
+        ))
+        path.addPath(taperedBar(
+            from: CGPoint(x: -width * weight.widen / 2 + 0.029, y: 0),
+            to: CGPoint(x: width * weight.widen / 2 - 0.029, y: 0),
+            endWidth: 0.058 + weight.bar,
+            midWidth: 0.046 + weight.bar
+        ))
+        return path
+    }
 
     /// Fills the mark with the context's current fill colour.
     /// - Parameters:
@@ -43,32 +75,10 @@ public enum CodaGlyph {
         context.saveGState()
         context.translateBy(x: center.x, y: center.y)
         context.scaleBy(x: tile, y: tile)
-
-        // The "O": thick sides, hairline top and bottom.
-        let ring = CGMutablePath()
-        let outerRX = 0.252 * weight.widen
-        ring.addEllipse(in: CGRect(x: -outerRX, y: -0.300, width: outerRX * 2, height: 0.600))
-        let innerRY = 0.252 - weight.hairline
-        let innerRX = 0.127 * weight.widen - weight.hairline * 0.4 - weight.side
-        ring.addEllipse(in: CGRect(x: -innerRX, y: -innerRY, width: innerRX * 2, height: innerRY * 2))
-        context.addPath(ring)
+        context.addPath(ovalPath(weight: weight))
         context.fillPath(using: .evenOdd)
-
-        // Vertical then horizontal stroke.
-        context.addPath(taperedBar(
-            from: CGPoint(x: 0, y: -height / 2 + 0.03),
-            to: CGPoint(x: 0, y: height / 2 - 0.03),
-            endWidth: 0.060 + weight.bar,
-            midWidth: 0.046 + weight.bar
-        ))
-        context.addPath(taperedBar(
-            from: CGPoint(x: -width * weight.widen / 2 + 0.029, y: 0),
-            to: CGPoint(x: width * weight.widen / 2 - 0.029, y: 0),
-            endWidth: 0.058 + weight.bar,
-            midWidth: 0.046 + weight.bar
-        ))
+        context.addPath(crossPath(weight: weight))
         context.fillPath()
-
         context.restoreGState()
     }
 

@@ -53,7 +53,7 @@ open ~/Applications/Coda.app
 # iPhone: generate the project, then run the CodaIOS scheme on your device from Xcode
 xcodegen generate && open Coda.xcodeproj
 
-# Re-render the Mac and iPhone app icons from the vector mark in Sources/Coda/Views/CodaGlyph.swift
+# Re-render the Mac and iPhone app icons from the vector mark in Sources/Shared/CodaGlyph.swift
 ./Scripts/generate_icons.sh
 ```
 

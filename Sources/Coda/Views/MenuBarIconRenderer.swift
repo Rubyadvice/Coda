@@ -20,6 +20,27 @@ public enum MenuBarIconRenderer {
             let activeColor = NSColor.black
 
             switch style {
+            case .markRing:
+                guard let context = NSGraphicsContext.current?.cgContext else { return false }
+                let radius: CGFloat = 7.55
+                let lineWidth: CGFloat = 1.5
+                let fraction = snapshot?.bottleneck(now: now)?.remainingFraction(now: now)
+                if let fraction, fraction > 0.001 {
+                    drawTrackCircle(center: center, radius: radius, lineWidth: lineWidth, color: trackColor)
+                    drawProgressArc(center: center, radius: radius, lineWidth: lineWidth, fraction: fraction, color: activeColor)
+                } else {
+                    // No data yet, or nothing left: a dotted track (Concept 1, 0%).
+                    let dots = NSBezierPath()
+                    dots.appendArc(withCenter: center, radius: radius, startAngle: 0, endAngle: 360)
+                    dots.lineWidth = lineWidth
+                    dots.lineCapStyle = .round
+                    dots.setLineDash([0.01, 2.6], count: 2, phase: 0)
+                    NSColor.black.withAlphaComponent(isInitialLoading ? 0.45 : 0.7).setStroke()
+                    dots.stroke()
+                }
+                context.setFillColor(NSColor.black.cgColor)
+                CodaGlyph.fill(in: context, center: center, tile: 10.2 / CodaGlyph.height, weight: .ringInset)
+
             case .glyph:
                 // 16 pt tall mark, lighter and wider than the app icon.
                 let alpha: CGFloat = (snapshot == nil && isInitialLoading) ? 0.5 : 1.0

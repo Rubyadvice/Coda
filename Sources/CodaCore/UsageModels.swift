@@ -249,13 +249,15 @@ public enum MenuBarDisplayMode: String, CaseIterable, Codable, Sendable, Identif
         case .bottleneck: return "Lowest"
         case .fiveHourOnly: return "5h"
         case .weeklyOnly: return "Weekly"
-        case .ringsOnly: return "Rings"
+        case .ringsOnly: return "Icon only"
         }
     }
 }
 
 public enum MenuBarRingStyle: String, CaseIterable, Codable, Sendable, Identifiable {
-    /// The Coda mark (the default); pair it with a text display mode to see the numbers.
+    /// The Coda mark inside a ring that shows what's left of the tighter limit (the default).
+    case markRing
+    /// The Coda mark on its own; pair it with a text display mode to see the numbers.
     case glyph
     case dual
     case singleLowest
@@ -266,6 +268,7 @@ public enum MenuBarRingStyle: String, CaseIterable, Codable, Sendable, Identifia
         switch self {
         case .dual: return "Dual Rings"
         case .singleLowest: return "Single (Lowest)"
+        case .markRing: return "Coda Ring"
         case .glyph: return "Coda Mark"
         }
     }

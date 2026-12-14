@@ -80,7 +80,7 @@ public final class UsageMonitor {
         let defaults = UserDefaults.standard
 
         displayMode = defaults.string(forKey: StorageKeys.displayMode).flatMap(MenuBarDisplayMode.init(rawValue:)) ?? .both
-        ringStyle = defaults.string(forKey: StorageKeys.ringStyle).flatMap(MenuBarRingStyle.init(rawValue:)) ?? .glyph
+        ringStyle = defaults.string(forKey: StorageKeys.ringStyle).flatMap(MenuBarRingStyle.init(rawValue:)) ?? .markRing
 
         if defaults.object(forKey: StorageKeys.refreshInterval) != nil,
            let saved = RefreshIntervalOption(rawValue: defaults.integer(forKey: StorageKeys.refreshInterval)) {

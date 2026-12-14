@@ -2,11 +2,15 @@ import SwiftUI
 import WidgetKit
 
 struct CodaWidgetEntryView: View {
-    @Environment(\.widgetFamily) private var family
+    @Environment(\.widgetFamily) private var environmentFamily
     @Environment(\.widgetRenderingMode) private var renderingMode
     @Environment(\.colorScheme) private var systemColorScheme
 
     let entry: CodaWidgetEntry
+    /// Lets previews outside WidgetKit pick a family; WidgetKit's own value wins when nil.
+    var familyOverride: WidgetFamily? = nil
+
+    private var family: WidgetFamily { familyOverride ?? environmentFamily }
 
     private var now: Date { entry.date }
     private var snapshot: UsageSnapshot? { entry.snapshot }
@@ -99,15 +103,39 @@ struct CodaWidgetEntryView: View {
         }
     }
 
-    // MARK: - Small
+    // MARK: - Small (Concept 4: mark with quota ring)
+
+    private var bottleneck: UsageWindow? { snapshot?.bottleneck(now: now) }
+
+    private var isLowQuota: Bool { bottleneck?.healthTier(now: now) == .critical }
+
+    /// Ring colour: coral normally, red when low; the system tint in accented modes.
+    private var ringColor: Color {
+        guard isFullColor else { return .primary }
+        if isLowQuota { return isDark ? CodaTheme.redLight : CodaTheme.red }
+        return isDark ? CodaTheme.coralLight : CodaTheme.coral
+    }
+
+    private var ringTrack: Color {
+        guard isFullColor else { return Color.primary.opacity(0.22) }
+        return ringColor.opacity(isDark ? 0.28 : 0.22)
+    }
 
     private var smallView: some View {
-        VStack(spacing: 9) {
-            HStack(spacing: 5) {
-                brandIcon(size: 11)
-                Text("Claude")
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(primaryText)
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(alignment: .top) {
+                CodaRingGauge(
+                    fraction: bottleneck?.remainingFraction(now: now),
+                    lineWidth: 4.5,
+                    ringColor: ringColor,
+                    trackColor: ringTrack,
+                    accentRing: true
+                ) {
+                    CodaMark()
+                        .foregroundStyle(ringColor)
+                        .frame(height: 25)
+                }
+                .frame(width: 52, height: 52)
                 Spacer()
                 if let snapshot {
                     Text(UsageDateParser.shortAge(since: snapshot.fetchedAt, now: now))
@@ -116,23 +144,46 @@ struct CodaWidgetEntryView: View {
                 }
             }
 
-            DualRingGaugeView(
-                fiveHour: snapshot?.fiveHour,
-                weekly: snapshot?.weekly,
-                now: now,
-                size: 64,
-                lineWidth: 6.5,
-                monochrome: !isFullColor,
-                trackColor: trackColor
-            ) {
-                centerPercent(size: 13.5)
-            }
+            Spacer(minLength: 8)
 
-            HStack(spacing: 7) {
-                compactPill(window: snapshot?.fiveHour, label: "5h")
-                compactPill(window: snapshot?.weekly, label: "Wk")
+            if let bottleneck {
+                let percent = bottleneck.remainingPercent(now: now)
+                Group {
+                    if isLowQuota {
+                        Text("\(percent)% · Low Quota")
+                            .foregroundStyle(isFullColor ? ringColor : .primary)
+                    } else {
+                        Text("\(percent)% Quota")
+                            .foregroundStyle(primaryText)
+                    }
+                }
+                .font(.system(size: 16, weight: .bold, design: .rounded))
+                .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+
+                Text("5h \(snapshot?.fiveHour?.compactText(now: now) ?? "—") · Wk \(snapshot?.weekly?.compactText(now: now) ?? "—")")
+                    .font(.system(size: 11, weight: .medium))
+                    .monospacedDigit()
+                    .foregroundStyle(secondaryText)
+                    .padding(.top, 2)
+
+                Text(resetText(for: bottleneck))
+                    .font(.system(size: 10.5, weight: .medium))
+                    .foregroundStyle(tertiaryText)
+                    .lineLimit(1)
+                    .padding(.top, 1)
+            } else {
+                Text("Claude Quota")
+                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                    .foregroundStyle(primaryText)
+                Text(resetText(for: nil))
+                    .font(.system(size: 10.5, weight: .medium))
+                    .foregroundStyle(tertiaryText)
+                    .padding(.top, 2)
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .padding(2)
     }
 
@@ -148,27 +199,6 @@ struct CodaWidgetEntryView: View {
                 .font(.system(size: size - 0.5, weight: .semibold))
                 .foregroundStyle(secondaryText)
         }
-    }
-
-    private func compactPill(window: UsageWindow?, label: String) -> some View {
-        HStack(spacing: 4) {
-            if isFullColor {
-                Circle().fill(CodaTheme.dotColor(for: window, now: now)).frame(width: 6, height: 6)
-            } else {
-                Circle().fill(.primary).frame(width: 6, height: 6).widgetAccentable()
-            }
-            Text(label)
-                .font(.system(size: 10, weight: .medium))
-                .foregroundStyle(secondaryText)
-            Spacer(minLength: 0)
-            Text(window?.compactText(now: now) ?? "—")
-                .font(.system(size: 11, weight: .bold, design: .rounded))
-                .monospacedDigit()
-                .foregroundStyle(primaryText)
-        }
-        .padding(.horizontal, 7)
-        .padding(.vertical, 4.5)
-        .background(card(cornerRadius: 8))
     }
 
     // MARK: - Medium
@@ -272,17 +302,6 @@ struct CodaWidgetEntryView: View {
             )
     }
 
-    @ViewBuilder
-    private func brandIcon(size: CGFloat) -> some View {
-        let icon = Image(systemName: "asterisk")
-            .font(.system(size: size, weight: .heavy))
-        if isFullColor {
-            icon.foregroundStyle(CodaTheme.clay)
-        } else {
-            icon.foregroundStyle(.primary).widgetAccentable()
-        }
-    }
-
     private func resetText(for window: UsageWindow?) -> String {
         guard let window else {
             #if os(iOS)
@@ -302,29 +321,33 @@ struct CodaWidgetEntryView: View {
     // MARK: - Lock Screen
 
     private var accessoryCircularView: some View {
-        DualRingGaugeView(
-            fiveHour: snapshot?.fiveHour,
-            weekly: snapshot?.weekly,
-            now: now,
-            size: 50,
+        CodaRingGauge(
+            fraction: bottleneck?.remainingFraction(now: now),
             lineWidth: 4.5,
-            monochrome: true,
-            trackColor: Color.primary.opacity(0.22)
+            ringColor: .primary,
+            trackColor: Color.primary.opacity(0.22),
+            accentRing: true
         ) {
-            if let bottleneck = snapshot?.bottleneck(now: now) {
-                Text("\(bottleneck.remainingPercent(now: now))")
-                    .font(.system(size: 13, weight: .bold, design: .rounded))
-                    .monospacedDigit()
-            } else {
-                Text("—").font(.system(size: 12, weight: .semibold))
+            VStack(spacing: 1) {
+                CodaMark(weight: .small)
+                    .frame(height: 19)
+                if let bottleneck {
+                    Text("\(bottleneck.remainingPercent(now: now))%")
+                        .font(.system(size: 11.5, weight: .bold, design: .rounded))
+                        .monospacedDigit()
+                } else {
+                    Text("—").font(.system(size: 11, weight: .semibold))
+                }
             }
+            .padding(.top, 2)
         }
+        .padding(1)
     }
 
     private var accessoryRectangularView: some View {
         VStack(alignment: .leading, spacing: 3) {
             HStack(spacing: 4) {
-                Image(systemName: "asterisk").font(.system(size: 9, weight: .heavy))
+                CodaMark(weight: .small).frame(height: 11)
                 Text("CLAUDE LEFT")
                     .font(.system(size: 9.5, weight: .bold))
                     .tracking(0.4)

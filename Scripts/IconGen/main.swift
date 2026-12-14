@@ -1,4 +1,4 @@
-// Renders Coda's app icons from the vector mark in Sources/Coda/Views/CodaGlyph.swift.
+// Renders Coda's app icons from the vector mark in Sources/Shared/CodaGlyph.swift.
 // Run with Scripts/generate_icons.sh; it writes into Resources/Assets.xcassets/AppIcon.appiconset.
 import AppKit
 import CoreGraphics

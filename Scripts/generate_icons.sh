@@ -7,7 +7,7 @@ BUILD_DIR="${ROOT_DIR}/build/IconGen"
 mkdir -p "${BUILD_DIR}"
 
 xcrun swiftc -O \
-  "${ROOT_DIR}/Sources/Coda/Views/CodaGlyph.swift" \
+  "${ROOT_DIR}/Sources/Shared/CodaGlyph.swift" \
   "${ROOT_DIR}/Scripts/IconGen/main.swift" \
   -o "${BUILD_DIR}/IconGen"
 

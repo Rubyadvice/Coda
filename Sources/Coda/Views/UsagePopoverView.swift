@@ -45,9 +45,9 @@ struct UsagePopoverView: View {
 
     private var header: some View {
         HStack(spacing: 6) {
-            Image(systemName: "asterisk")
-                .font(.system(size: 13, weight: .heavy))
-                .foregroundStyle(CodaTheme.clay)
+            CodaMark(weight: .small)
+                .foregroundStyle(CodaTheme.coral)
+                .frame(height: 16)
             Text("Claude Usage")
                 .font(.system(size: 14, weight: .semibold))
             if let plan = monitor.snapshot?.planDisplayName {
@@ -296,21 +296,22 @@ struct UsagePopoverView: View {
                 Picker("", selection: $monitor.displayMode) {
                     ForEach(MenuBarDisplayMode.allCases) { Text($0.shortLabel).tag($0) }
                 }
-                .pickerStyle(.segmented)
                 .labelsHidden()
+                .fixedSize()
             }
             labeled("Icon") {
                 Picker("", selection: $monitor.ringStyle) {
                     ForEach(MenuBarRingStyle.allCases) { Text($0.label).tag($0) }
                 }
-                .pickerStyle(.segmented)
                 .labelsHidden()
+                .fixedSize()
             }
             labeled("Refresh") {
                 Picker("", selection: $monitor.refreshInterval) {
                     ForEach(RefreshIntervalOption.allCases) { Text($0.label).tag($0) }
                 }
                 .labelsHidden()
+                .fixedSize()
             }
             labeled("Widgets") {
                 Picker("", selection: $monitor.widgetTheme) {
@@ -331,6 +332,7 @@ struct UsagePopoverView: View {
             statusLineSection
         }
         .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .background(card)
     }
 
@@ -341,6 +343,7 @@ struct UsagePopoverView: View {
                 .foregroundStyle(.secondary)
                 .frame(width: 62, alignment: .leading)
             content()
+            Spacer(minLength: 0)
         }
     }
 
