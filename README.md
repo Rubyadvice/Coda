@@ -11,6 +11,10 @@ Coda is built with Swift 6, SwiftUI, AppKit (`NSStatusItem` / `NSPopover`) and W
 - **Widgets**: small and medium widgets on Mac and iPhone. On the iPhone Lock Screen there are also circular, rectangular and inline widgets. They support light, dark and tinted / clear modes.
 - **Colours**: Claude clay while you have plenty left, amber below 50% and red below 20%.
 
+## Download
+
+The quickest way to try Coda on a Mac is the ready-made build on the [coda-preview release](https://github.com/Rubyadvice/Coda/releases/tag/coda-preview). It's ad-hoc signed, so after the first launch you need to allow it under System Settings › Privacy & Security › Open Anyway. iPhone sync and widgets need a build you sign yourself in Xcode (see below).
+
 ## Where the numbers come from
 
 Only the Mac fetches usage. The iPhone never needs your Claude login: the Mac pushes a ~600-byte snapshot through iCloud key-value storage, just like Geodesic.
