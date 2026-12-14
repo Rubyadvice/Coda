@@ -52,6 +52,9 @@ open ~/Applications/Coda.app
 
 # iPhone: generate the project, then run the CodaIOS scheme on your device from Xcode
 xcodegen generate && open Coda.xcodeproj
+
+# Re-render the Mac and iPhone app icons from the vector mark in Sources/Coda/Views/CodaGlyph.swift
+./Scripts/generate_icons.sh
 ```
 
 Before the first device build, check the following in the Apple Developer portal or in Xcode's Signing & Capabilities:

@@ -4,6 +4,7 @@ public enum MenuBarIconRenderer {
     /// Renders a 17×17 pt Retina menu bar ring gauge:
     /// - `.dual`: outer ring = 5-hour session, inner ring = weekly limit (both show what's left)
     /// - `.singleLowest`: one bold ring = whichever window has less left
+    /// - `.glyph`: the Coda mark (dimmed while the first load is in flight)
     @MainActor
     public static func makeDualRingImage(
         snapshot: UsageSnapshot?,
@@ -19,6 +20,18 @@ public enum MenuBarIconRenderer {
             let activeColor = NSColor.black
 
             switch style {
+            case .glyph:
+                // 16 pt tall mark, weighted up so its hairlines hold at menu bar size.
+                let alpha: CGFloat = (snapshot == nil && isInitialLoading) ? 0.5 : 1.0
+                guard let context = NSGraphicsContext.current?.cgContext else { return false }
+                context.setFillColor(NSColor.black.withAlphaComponent(alpha).cgColor)
+                CodaGlyph.fill(
+                    in: context,
+                    center: center,
+                    tile: 16.0 / CodaGlyph.height,
+                    weight: .small
+                )
+
             case .singleLowest:
                 let radius: CGFloat = 6.55
                 let strokeWidth: CGFloat = 2.65

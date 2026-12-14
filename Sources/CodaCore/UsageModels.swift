@@ -257,6 +257,8 @@ public enum MenuBarDisplayMode: String, CaseIterable, Codable, Sendable, Identif
 public enum MenuBarRingStyle: String, CaseIterable, Codable, Sendable, Identifiable {
     case dual
     case singleLowest
+    /// The Coda mark instead of a gauge; pair it with a text display mode to see the numbers.
+    case glyph
 
     public var id: String { rawValue }
 
@@ -264,6 +266,7 @@ public enum MenuBarRingStyle: String, CaseIterable, Codable, Sendable, Identifia
         switch self {
         case .dual: return "Dual Rings"
         case .singleLowest: return "Single (Lowest)"
+        case .glyph: return "Coda Mark"
         }
     }
 }
