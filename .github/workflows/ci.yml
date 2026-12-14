@@ -60,7 +60,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if ! gh release view coda-preview >/dev/null 2>&1; then
-            gh release create coda-preview --prerelease --target "$GITHUB_SHA" \
+            gh release create coda-preview --prerelease --target "${{ github.event.pull_request.head.sha || github.sha }}" \
               --title "Coda preview (Mac)" \
               --notes "Ad-hoc signed Mac build of Coda, rebuilt on every push. Download Coda-mac.zip, unzip, move Coda.app to Applications, then allow it under System Settings > Privacy & Security > Open Anyway. iPhone sync and widgets need a signed build from Xcode (see README)."
           fi
