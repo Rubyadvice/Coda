@@ -41,6 +41,8 @@ jobs:
   mac-download:
     name: Downloadable Mac app (ad-hoc signed)
     runs-on: macos-15
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - name: Install XcodeGen
@@ -52,3 +54,14 @@ jobs:
           name: Coda-mac
           path: build/Coda-mac.zip
           if-no-files-found: error
+      - name: Publish to the "coda-preview" release
+        if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view coda-preview >/dev/null 2>&1; then
+            gh release create coda-preview --prerelease --target "$GITHUB_SHA" \
+              --title "Coda preview (Mac)" \
+              --notes "Ad-hoc signed Mac build of Coda, rebuilt on every push. Download Coda-mac.zip, unzip, move Coda.app to Applications, then allow it under System Settings > Privacy & Security > Open Anyway. iPhone sync and widgets need a signed build from Xcode (see README)."
+          fi
+          gh release upload coda-preview build/Coda-mac.zip --clobber
