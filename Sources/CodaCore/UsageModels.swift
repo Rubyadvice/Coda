@@ -255,10 +255,10 @@ public enum MenuBarDisplayMode: String, CaseIterable, Codable, Sendable, Identif
 }
 
 public enum MenuBarRingStyle: String, CaseIterable, Codable, Sendable, Identifiable {
+    /// The Coda mark (the default); pair it with a text display mode to see the numbers.
+    case glyph
     case dual
     case singleLowest
-    /// The Coda mark instead of a gauge; pair it with a text display mode to see the numbers.
-    case glyph
 
     public var id: String { rawValue }
 

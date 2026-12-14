@@ -9,6 +9,7 @@ struct UsagePopoverView: View {
     @Environment(\.colorScheme) private var colorScheme
     @State private var hookMessage: String?
     @State private var showSettings = false
+    @State private var hookEnabled = false
 
     private var isDark: Bool { colorScheme == .dark }
     private var trackColor: Color { isDark ? CodaTheme.darkTrack : CodaTheme.lightTrack }
@@ -30,7 +31,6 @@ struct UsagePopoverView: View {
                 if let error = monitor.lastError {
                     errorBanner(error)
                 }
-                statusLineCard
                 if showSettings {
                     settingsCard
                 }
@@ -215,51 +215,77 @@ struct UsagePopoverView: View {
         .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(CodaTheme.amber.opacity(0.12)))
     }
 
-    // MARK: - Status line hook
+    // MARK: - Status line hook (shown in Settings)
 
-    private var statusLineCard: some View {
+    private var statusLineSection: some View {
         VStack(alignment: .leading, spacing: 6) {
-            HStack {
-                Image(systemName: "bolt.horizontal.circle")
-                    .foregroundStyle(CodaTheme.clay)
-                Text("Instant updates from Claude Code")
-                    .font(.system(size: 11.5, weight: .semibold))
-                Spacer()
-                if let last = StatusLineFile.lastWrittenAt {
-                    Text("last \(UsageDateParser.shortAge(since: last))")
-                        .font(.system(size: 9.5))
-                        .foregroundStyle(.secondary)
+            Toggle(isOn: Binding(
+                get: { hookEnabled },
+                set: { setHook(enabled: $0) }
+            )) {
+                HStack(spacing: 5) {
+                    Image(systemName: "bolt.horizontal.circle")
+                        .foregroundStyle(CodaTheme.clay)
+                    Text("Instant updates from Claude Code")
                 }
             }
-            if StatusLineFile.lastWrittenAt == nil {
-                Text("Claude Code tells its status line your limits after every reply. Install the hook, then add the snippet to ~/.claude/settings.json.")
-                    .font(.system(size: 10.5))
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                HStack {
-                    Button(StatusLineFile.isScriptInstalled ? "Reinstall Hook" : "Install Hook") {
-                        do {
-                            try StatusLineFile.installScript()
-                            hookMessage = "Installed to ~/.claude/coda/coda-statusline.sh"
-                        } catch {
-                            hookMessage = "Couldn't install: \(error.localizedDescription)"
-                        }
-                    }
-                    Button("Copy settings.json Snippet") {
-                        NSPasteboard.general.clearContents()
-                        NSPasteboard.general.setString(StatusLineFile.settingsSnippet, forType: .string)
-                        hookMessage = "Copied. Paste it into ~/.claude/settings.json."
+            .toggleStyle(.switch)
+            .controlSize(.mini)
+            .font(.system(size: 11.5))
+
+            Text(hookStatusText)
+                .font(.system(size: 10))
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            HStack {
+                Button(StatusLineFile.isScriptInstalled ? "Reinstall Hook" : "Install Hook") {
+                    do {
+                        try StatusLineFile.installScript()
+                        hookMessage = "Installed to ~/.claude/coda/coda-statusline.sh"
+                    } catch {
+                        hookMessage = "Couldn't install: \(error.localizedDescription)"
                     }
                 }
-                .controlSize(.small)
-                if let hookMessage {
-                    Text(hookMessage).font(.system(size: 10)).foregroundStyle(.secondary)
+                Button("Copy settings.json Snippet") {
+                    NSPasteboard.general.clearContents()
+                    NSPasteboard.general.setString(StatusLineFile.settingsSnippet, forType: .string)
+                    hookMessage = "Copied. Paste it into ~/.claude/settings.json."
                 }
+            }
+            .controlSize(.small)
+
+            if let hookMessage {
+                Text(hookMessage).font(.system(size: 10)).foregroundStyle(.secondary)
             }
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 10)
-        .background(card)
+        .onAppear { hookEnabled = StatusLineFile.isConfiguredInClaudeSettings }
+    }
+
+    private var hookStatusText: String {
+        guard hookEnabled else {
+            return "Claude Code tells its status line your limits after every reply. Turn this on and Coda adds its hook to ~/.claude/settings.json (any status line you already have keeps working)."
+        }
+        if let last = StatusLineFile.lastWrittenAt {
+            let age = UsageDateParser.shortAge(since: last)
+            return "Connected · last update \(age == "now" ? "just now" : "\(age) ago")"
+        }
+        return "Connected · waiting for Claude Code's next reply"
+    }
+
+    private func setHook(enabled: Bool) {
+        do {
+            if enabled {
+                try StatusLineFile.enableInClaudeSettings()
+                hookMessage = "Added to ~/.claude/settings.json (backup saved as settings.json.coda-backup)."
+            } else {
+                try StatusLineFile.disableInClaudeSettings()
+                hookMessage = "Removed from ~/.claude/settings.json."
+            }
+        } catch {
+            hookMessage = "Couldn't update ~/.claude/settings.json: \(error.localizedDescription)"
+        }
+        hookEnabled = StatusLineFile.isConfiguredInClaudeSettings
     }
 
     // MARK: - Settings
@@ -301,6 +327,8 @@ struct UsagePopoverView: View {
             if let err = loginManager.errorMessage {
                 Text(err).font(.system(size: 10)).foregroundStyle(CodaTheme.red)
             }
+            Divider()
+            statusLineSection
         }
         .padding(12)
         .background(card)

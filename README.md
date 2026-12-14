@@ -6,7 +6,7 @@ Coda is built with Swift 6, SwiftUI, AppKit (`NSStatusItem` / `NSPopover`) and W
 
 ## What you see
 
-- **Menu bar**: a dual-ring icon (outer = 5-hour session, inner = weekly) with percentages left, e.g. `72% · 54%`. You can choose **Both**, **Lowest**, **5h**, **Weekly** or **Rings** only.
+- **Menu bar**: the Coda mark with percentages left, e.g. `72% · 54%`. You can choose **Both**, **Lowest**, **5h**, **Weekly** or icon only, and swap the mark for a dual-ring gauge (outer = 5-hour session, inner = weekly) or a single ring in Settings.
 - **Popover**: reset countdowns, an even-pace marker and a `±% pace` pill for each window, model limits, extra usage, settings and Launch at Login.
 - **Widgets**: small and medium widgets on Mac and iPhone. On the iPhone Lock Screen there are also circular, rectangular and inline widgets. They support light, dark and tinted / clear modes.
 - **Colours**: Claude clay while you have plenty left, amber below 50% and red below 20%.

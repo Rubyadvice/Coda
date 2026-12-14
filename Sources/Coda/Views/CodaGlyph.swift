@@ -12,14 +12,22 @@ public enum CodaGlyph {
     public struct Weight: Sendable {
         public var bar: CGFloat
         public var hairline: CGFloat
+        /// Horizontal stretch of the "O" and the cross stroke (1 = the app icon's proportions).
+        public var widen: CGFloat
+        /// Extra weight on the thick sides of the "O", in tile units.
+        public var side: CGFloat
 
-        public init(bar: CGFloat = 0, hairline: CGFloat = 0) {
+        public init(bar: CGFloat = 0, hairline: CGFloat = 0, widen: CGFloat = 1, side: CGFloat = 0) {
             self.bar = bar
             self.hairline = hairline
+            self.widen = widen
+            self.side = side
         }
 
         public static let regular = Weight()
         public static let small = Weight(bar: 0.022, hairline: 0.018)
+        /// Lighter and wider than the app icon, so it sits evenly with other menu bar icons.
+        public static let menuBar = Weight(bar: -0.006, hairline: -0.004, widen: 1.22, side: -0.02)
     }
 
     /// Height of the mark (vertical stroke, end to end) in tile units.
@@ -38,9 +46,10 @@ public enum CodaGlyph {
 
         // The "O": thick sides, hairline top and bottom.
         let ring = CGMutablePath()
-        ring.addEllipse(in: CGRect(x: -0.252, y: -0.300, width: 0.504, height: 0.600))
+        let outerRX = 0.252 * weight.widen
+        ring.addEllipse(in: CGRect(x: -outerRX, y: -0.300, width: outerRX * 2, height: 0.600))
         let innerRY = 0.252 - weight.hairline
-        let innerRX = 0.127 - weight.hairline * 0.4
+        let innerRX = 0.127 * weight.widen - weight.hairline * 0.4 - weight.side
         ring.addEllipse(in: CGRect(x: -innerRX, y: -innerRY, width: innerRX * 2, height: innerRY * 2))
         context.addPath(ring)
         context.fillPath(using: .evenOdd)
@@ -53,8 +62,8 @@ public enum CodaGlyph {
             midWidth: 0.046 + weight.bar
         ))
         context.addPath(taperedBar(
-            from: CGPoint(x: -width / 2 + 0.029, y: 0),
-            to: CGPoint(x: width / 2 - 0.029, y: 0),
+            from: CGPoint(x: -width * weight.widen / 2 + 0.029, y: 0),
+            to: CGPoint(x: width * weight.widen / 2 - 0.029, y: 0),
             endWidth: 0.058 + weight.bar,
             midWidth: 0.046 + weight.bar
         ))

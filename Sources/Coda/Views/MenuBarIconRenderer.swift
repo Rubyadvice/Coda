@@ -11,7 +11,7 @@ public enum MenuBarIconRenderer {
         style: MenuBarRingStyle = .dual,
         isInitialLoading: Bool = false
     ) -> NSImage {
-        let size = NSSize(width: 17, height: 17)
+        let size = style == .glyph ? NSSize(width: 18, height: 17) : NSSize(width: 17, height: 17)
         let now = Date()
         let image = NSImage(size: size, flipped: false) { rect in
             let center = NSPoint(x: rect.midX, y: rect.midY)
@@ -21,7 +21,7 @@ public enum MenuBarIconRenderer {
 
             switch style {
             case .glyph:
-                // 16 pt tall mark, weighted up so its hairlines hold at menu bar size.
+                // 16 pt tall mark, lighter and wider than the app icon.
                 let alpha: CGFloat = (snapshot == nil && isInitialLoading) ? 0.5 : 1.0
                 guard let context = NSGraphicsContext.current?.cgContext else { return false }
                 context.setFillColor(NSColor.black.withAlphaComponent(alpha).cgColor)
@@ -29,7 +29,7 @@ public enum MenuBarIconRenderer {
                     in: context,
                     center: center,
                     tile: 16.0 / CodaGlyph.height,
-                    weight: .small
+                    weight: .menuBar
                 )
 
             case .singleLowest:
